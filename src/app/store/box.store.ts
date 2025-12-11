@@ -80,8 +80,8 @@ export const BoxStore = signalStore(
         });
       } else {
         patchState(store, {
-          activeBoxId: null,
-          isOptionSelectorVisible: false
+          activeBoxId: 10,
+          isOptionSelectorVisible: true
         });
       }
     },
