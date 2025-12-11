@@ -3,6 +3,7 @@ export interface Option {
   name: string;
   value: string;
   imageUrl: string;
+  calories: number;
 }
 
 export interface BoxState {

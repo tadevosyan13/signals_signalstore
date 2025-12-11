@@ -21,7 +21,20 @@ export const BoxStore = signalStore(
       const activeBoxId = store.activeBoxId();
       if (activeBoxId === null) return null;
       return store.selections()[activeBoxId] || null;
-    })
+    }),
+      totalCalories: computed(() => {
+          const selections = store.selections();
+          let total = 0;
+          Object.values(selections).forEach(optionId => {
+              if (optionId !== null) {
+                  const option = MOCK_OPTIONS.find(opt => opt.id === optionId);
+                  if (option) {
+                      total += option.calories;
+                  }
+              }
+          });
+          return total;
+      })
   })),
 
   withMethods((store) => ({
